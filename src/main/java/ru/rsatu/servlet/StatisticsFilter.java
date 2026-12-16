@@ -15,15 +15,12 @@ public class StatisticsFilter implements Filter {
 
         HttpServletRequest httpRequest = (HttpServletRequest) request;
 
-        // Не считаем запросы к самому сервлету статистики
         String path = httpRequest.getServletPath();
         if (!"/statistics".equals(path)) {
 
-            // Получаем счетчик
             ServletContext context = request.getServletContext();
             AtomicLong counter = (AtomicLong) context.getAttribute("requestCount");
 
-            // Создание счетчика
             if (counter == null) {
                 synchronized (StatisticsFilter.class) {
                     counter = (AtomicLong) context.getAttribute("requestCount");
@@ -34,11 +31,9 @@ public class StatisticsFilter implements Filter {
                 }
             }
 
-            // Увеличиваем счётчик
             counter.incrementAndGet();
         }
 
-        // Передаём запрос дальше
         chain.doFilter(request, response);
     }
 }

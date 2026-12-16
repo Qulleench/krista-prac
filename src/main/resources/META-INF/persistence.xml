@@ -9,12 +9,9 @@
         <jta-data-source>java:jboss/datasources/my-db</jta-data-source>
 
         <properties>
-            <!-- Автоматическое создание/обновление таблиц по сущностям -->
             <property name="hibernate.hbm2ddl.auto" value="update"/>
-            <!-- Выводить SQL в консоль (удобно для отладки) -->
             <property name="hibernate.show_sql" value="true"/>
             <property name="hibernate.format_sql" value="true"/>
-            <!-- Диалект для PostgreSQL -->
             <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
         </properties>
     </persistence-unit>

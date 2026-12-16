@@ -1,5 +1,7 @@
 package ru.rsatu.rest;
 
+import ru.rsatu.util.PathUtils;
+
 import javax.imageio.ImageIO;
 import javax.ws.rs.GET;
 import javax.ws.rs.Path;
@@ -8,9 +10,8 @@ import javax.ws.rs.Produces;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 import javax.ws.rs.core.StreamingOutput;
-import java.awt.Graphics2D;
+import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 
@@ -51,10 +52,7 @@ public class FileStorageResource {
             @PathParam("height") int height,
             @PathParam("ext") String ext) {
 
-        // Формируем путь к исходному файлу
-        String imagesDir = System.getProperty("jboss.home.dir")
-                + File.separator
-                + System.getProperty("my-app.images-dir");
+        String imagesDir = PathUtils.getImagesDir();
         java.nio.file.Path sourcePath = java.nio.file.Paths.get(imagesDir, name + "." + ext);
 
         if (!Files.exists(sourcePath)) {
@@ -76,10 +74,9 @@ public class FileStorageResource {
             BufferedImage thumbnail = new BufferedImage(width, height,
                     ext.equals("png") ? BufferedImage.TYPE_INT_ARGB : BufferedImage.TYPE_INT_RGB);
 
-            // Рисуем уменьшенную копию
             Graphics2D g = thumbnail.createGraphics();
             try {
-                // Плавная интерполяция для качества
+                // Интерполяция
                 g.setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION,
                         java.awt.RenderingHints.VALUE_INTERPOLATION_BILINEAR);
                 g.drawImage(original, 0, 0, width, height, null);
@@ -87,7 +84,6 @@ public class FileStorageResource {
                 g.dispose();
             }
 
-            // Определяем MIME-тип
             String mimeType = ext.equals("png") ? "image/png" : "image/jpeg";
 
             // Формируем поток и возвращаем ответ
